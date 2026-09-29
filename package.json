@@ -8,6 +8,6 @@
     "name": "Grignard Reagent"
   },
   "dependencies": {
-    "com.grignardreagent.gamelog": "1.0.0"
+    "com.grignardreagent.gamelog": "1.1.0"
   }
 }

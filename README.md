@@ -6,7 +6,7 @@ A lightweight coroutine-backed fluent timer for Unity.
 
 This package depends on:
 
-- `com.grignardreagent.gamelog` `1.0.0`
+- `com.grignardreagent.gamelog` `1.1.0`
 
 When using local tarballs, install the GameLog package first.
 
