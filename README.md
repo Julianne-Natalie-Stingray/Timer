@@ -10,6 +10,10 @@ This package depends on:
 
 When using local tarballs, install the GameLog package first.
 
+## Install
+
+- Add from url "https://github.com/Julianne-Natalie-Stingray/Timer.git"
+
 ## Setup
 
 Add `TimerRunner` to a persistent GameObject (for example your `GameCore` object).
