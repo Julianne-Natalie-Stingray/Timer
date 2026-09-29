@@ -1,0 +1,16 @@
+{
+  "name": "GrignardReagent.Timer",
+  "rootNamespace": "",
+  "references": [
+    "GrignardReagent.GameLog"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
