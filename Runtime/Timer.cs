@@ -17,6 +17,7 @@ public sealed class Timer
     private int nextTimeStampIndex;
     private bool useUnscaledTime;
     private bool hasStarted;
+    private Func<bool> completeCondition;
 
     public float Duration { get; }
     public float Elapsed { get; private set; }
@@ -167,7 +168,7 @@ public sealed class Timer
 
         if (Duration <= 0f)
         {
-            CompleteImmediately();
+            ForwardToCompletion();
             return this;
         }
 
@@ -208,12 +209,45 @@ public sealed class Timer
         return Start();
     }
 
+    /// <summary>
+    /// Completes the timer when the supplied condition becomes true.
+    /// Remaining timestamps will fire immediately. 
+    /// The condition is evaluated once per frame while the timer is running.
+    /// Must be configured before the timer is started for the first time.
+    /// </summary>
+    public Timer CompleteWhen(Func<bool> condition)
+    {
+        if (!CanConfigure())
+            return this;
+
+        if (condition == null)
+        {
+            GameLog.Warning(null)
+                .Subsystem(nameof(Timer))
+                .Name(LogName.None)
+                .Issue(LogIssue.IsNull(nameof(condition)))
+                .Action(LogAction.Ignore)
+                .Write();
+
+            return this;
+        }
+
+        completeCondition = condition;
+        return this;
+    }
+    
     private IEnumerator Run()
     {
         ProcessTimeStamps();
 
         while (Elapsed < Duration)
         {
+            if (completeCondition?.Invoke() == true)
+            {
+                ForwardToCompletion();
+                yield break;
+            }
+            
             yield return null;
 
             float deltaTime = useUnscaledTime
@@ -227,7 +261,11 @@ public sealed class Timer
         Complete();
     }
 
-    private void CompleteImmediately()
+    /// <summary>
+    /// Jump timer to completion. All remaining timestamps fire.
+    /// </summary>
+    /// <returns></returns>
+    private void ForwardToCompletion()
     {
         Elapsed = Duration;
         ProcessTimeStamps();
