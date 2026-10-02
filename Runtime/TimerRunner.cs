@@ -8,7 +8,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class TimerRunner : MonoBehaviour
 {
-    internal static TimerRunner Instance { get; private set; }
+    public static TimerRunner Instance { get; private set; }
 
     private void Awake()
     {

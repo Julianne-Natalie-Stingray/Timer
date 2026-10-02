@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-10-03
+
+- Change `TimerRunner.cs`'s Singleton accessibility to "public". Currently:
+```csharp
+    public static TimerRunner Instance { get; private set; }
+```
+
 ## [1.1.0] - 2026-10-01
 
 - Add new API in `Timer.cs`: `CompleteWhen(Func<bool> condition)`.

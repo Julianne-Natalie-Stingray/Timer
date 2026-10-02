@@ -44,4 +44,4 @@ to continue during a time-scale pause.
 ## Requirements
 
 - Unity 2022.2 or newer.
-- `com.grignardreagent.gamelog` `1.0.0`.
+- `com.grignardreagent.gamelog` `1.1.0`.
