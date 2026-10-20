@@ -2,6 +2,10 @@
 
 ## [1.2.0] - 2026-10-03
 
+- `README.md` now more user-friendly.
+
+## [1.2.0] - 2026-10-03
+
 - Change `TimerRunner.cs`'s Singleton accessibility to "public". Currently:
 ```csharp
     public static TimerRunner Instance { get; private set; }
